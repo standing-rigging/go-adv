@@ -2,7 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-package talos_test
+package windjammer_test
 
 import (
 	"bytes"
@@ -12,12 +12,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/siderolabs/go-adv/adv/internal/constants"
-	"github.com/siderolabs/go-adv/adv/talos"
+	"github.com/standing-rigging/go-adv/adv/internal/constants"
+	"github.com/standing-rigging/go-adv/adv/windjammer"
 )
 
 func TestMarshalUnmarshal(t *testing.T) {
-	a, err := talos.NewADV(bytes.NewReader(make([]byte, talos.Size)))
+	a, err := windjammer.NewADV(bytes.NewReader(make([]byte, windjammer.Size)))
 	assert.Error(t, err)
 	require.NotNil(t, a)
 
@@ -33,7 +33,7 @@ func TestMarshalUnmarshal(t *testing.T) {
 
 	b, err := a.Bytes()
 	require.NoError(t, err)
-	assert.Len(t, b, talos.Size)
+	assert.Len(t, b, windjammer.Size)
 
 	// test recoverable corruption
 	for _, c := range []struct {
@@ -58,7 +58,7 @@ func TestMarshalUnmarshal(t *testing.T) {
 		},
 		{
 			zeroOut: [][2]int{
-				{0, talos.Length},
+				{0, windjammer.Length},
 			},
 		},
 	} {
@@ -68,7 +68,7 @@ func TestMarshalUnmarshal(t *testing.T) {
 			copy(corrupted[z[0]:z[0]+z[1]], make([]byte, z[1]))
 		}
 
-		a, err = talos.NewADV(bytes.NewReader(corrupted))
+		a, err = windjammer.NewADV(bytes.NewReader(corrupted))
 		require.NoError(t, err)
 		require.NotNil(t, a)
 

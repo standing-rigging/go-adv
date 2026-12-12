@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/siderolabs/go-adv/adv/internal/constants"
+	"github.com/standing-rigging/go-adv/adv/internal/constants"
 )
 
 const (

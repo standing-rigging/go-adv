@@ -2,7 +2,7 @@
 commit = "HEAD"
 
 project_name = "go-adv"
-github_repo = "siderolabs/go-adv"
+github_repo = "standing-rigging/go-adv"
 match_deps = "^github.com/(siderolabs/[a-zA-Z0-9-]+)$"
 
 # previous = -

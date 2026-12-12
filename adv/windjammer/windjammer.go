@@ -2,8 +2,8 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-// Package talos implements modern ADV which supports large size for the values and tags.
-package talos
+// Package windjammer implements modern ADV which supports large size for the values and tags.
+package windjammer
 
 import (
 	"bytes"
@@ -16,7 +16,7 @@ import (
 	"github.com/siderolabs/gen/maps"
 	"github.com/siderolabs/gen/xslices"
 
-	"github.com/siderolabs/go-adv/adv/internal/constants"
+	"github.com/standing-rigging/go-adv/adv/internal/constants"
 )
 
 // Basic constants configuring the ADV.
@@ -40,7 +40,7 @@ type Tag uint8
 // Value stored for the tag.
 type Value []byte
 
-// ADV implements the Talos extended ADV.
+// ADV implements the Windjammer extended ADV.
 //
 // Layout (all in big-endian):
 //

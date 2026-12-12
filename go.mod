@@ -1,4 +1,4 @@
-module github.com/siderolabs/go-adv
+module github.com/standing-rigging/go-adv
 
 go 1.26.3
 
